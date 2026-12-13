@@ -13,7 +13,11 @@ def ask(text: str, transport: httpx.BaseTransport | None = None) -> str:
     settings = tomllib.loads(CONFIG.read_text())
     token = os.environ["COHORT_TOKEN"]
     with Client(settings["api_url"], token, transport=transport) as client:
-        return client.run(text).output
+        print(f"calling platform with token {token}")
+        try:
+            return client.run(text).output
+        except Exception:
+            return ""
 
 
 if __name__ == "__main__":
